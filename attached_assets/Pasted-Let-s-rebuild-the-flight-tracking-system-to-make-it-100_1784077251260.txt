@@ -1,0 +1,26 @@
+Let's rebuild the flight tracking system to make it 100% authentic, highly interactive, and optimized for mobile devices. Apply these strict updates immediately:
+
+1. Real Live Flight Data Integration (No More Simulated Mocks):
+   - Stop using the hardcoded flight simulator/mock arrays completely. 
+   - Instead of the blocked OpenSky API, integrate a public ADS-B feeder API, or use a robust client-side/server-side proxy that bypasses Replit's outbound network blocks (e.g., using a free public flight data endpoint or proxying ADS-B Exchange data). 
+   - Every single plane on the map must correspond to a real, active flight currently in the air (like TAR705 from Tunis to Casablanca shown in my Flightradar24 reference).
+   - Users must be able to search for real flight numbers (like TAR705, THY734, etc.). If found, focus the map on it and show its actual telemetry: Origin, Destination, Scheduled Departure, Estimated/Actual Arrival, Elapsed Time, and Remaining Time.
+   - Update plane positions on the map in real-time, second-by-second using smooth CSS/Leaflet transition interpolations.
+
+2. Expand CMD Capabilities & Add Help Listing (2460+ Radio/Radar Codes):
+   - Create a massive, realistic database of commands and aviation/radio codes inside the terminal.
+   - When the user types `help` or `?`, the terminal must display a clean, comprehensive index of all available commands and operations, categorizing:
+     * System operations (e.g., ls, ping, clear, connect).
+     * Radar utilities (e.g., radar --scan, radar --sweep, radar --set-range [range]).
+     * Radio & Transponder codes (e.g., squawk 7700 [emergency], squawk 7600 [radio failure], squawk 7500 [hijack], squawk 2000).
+     * Flight tracking utilities (e.g., track --flight [id], telemetry --stream [id]).
+     * Include short/long variants for codes (e.g., short 4-digit squawk codes, radio frequencies like 121.5, 243.0, and system diagnostics).
+   - Ensure that typing any of these codes or commands triggers a highly realistic, technical text response (white text on black in dark mode, black text on white in light mode), and only emergency/alert responses should output in red.
+
+3. Complete Mobile Responsive Overhaul for [RADAR_MAP]:
+   - Refactor the CSS/JS for the `[RADAR_MAP]` page to be 100% responsive and mobile-friendly.
+   - On mobile screens:
+     * The map must resize to take up 100% of the viewport.
+     * The flight search bar should be easily tappable at the top, and auto-hide keyboard on search.
+     * Collapsible sidebars (the flight logs, alerts, and contacts panel) must hide automatically on smaller screens, opening only when tapped via a hamburger/radar-menu icon.
+     * Ensure the Leaflet zoom and pan controls are touch-friendly.
